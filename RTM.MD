@@ -1,22 +1,22 @@
 # Adventure Game — Requirement Traceability Matrix (RTM)
 
-## Current checkpoint: Lesson 03 — State, Darkness, and the Grue
+## Current checkpoint: Lesson 05 — Lamp
 
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
 | AGB-FR-001 | VERIFIED | Room.cs, RoomTests.cs, RoomConnectionTests.cs | Three interconnected rooms. |
-| AGB-FR-002 | PARTIAL | Program.cs, ShowRoom, manual LOOK | Lit-room descriptions and guarded dark-room displays. Active illumination pending. |
-| AGB-FR-003 | PARTIAL | Player.TryMove, PlayerTests.cs, DarknessStateTests.cs | Movement and return direction tracking. Door blocking pending. |
-| AGB-FR-004 | PARTIAL | PlayerTests.cs, DarknessStateTests.cs | Rejected movement preserves location and return direction. |
-| AGB-FR-005 | PARTIAL | Room.IsLit, ShowRoom, DarknessStateTests.cs | Dark rooms conceal descriptions and contents. Lamp illumination pending. |
-| AGB-FR-006 | PARTIAL | Player.ReturnDirection, Program.cs, GrueCommandTests.cs | Unsafe attempts in darkness cause defeat. Actual retreat and QUIT are safe. Lamp exceptions pending. |
-| AGB-FR-007 | PENDING | — | |
-| AGB-FR-008 | VERIFIED | Room.Items, PlaceItem, ShowRoom, ItemTests.cs | Multiple collectible items in a room. |
-| AGB-FR-009 | VERIFIED | Player.TryTake, TakeTests.cs, manual TAKE | Current-room item selection. |
-| AGB-FR-010 | VERIFIED | Player.Inventory, ShowInventory, TakeTests.cs | Multiple carried items and inventory display. |
-| AGB-FR-011 | VERIFIED | Player.TryDrop, Room.PlaceItem, TakeTests.cs | Transfer items to the current room. |
-| AGB-FR-012 | PENDING | — | |
-| AGB-FR-013 | PENDING | — | |
+| AGB-FR-002 | VERIFIED | Program.HasLight, ShowRoom, GoCommand.cs, LookCommand.cs, LampTests.cs | Room descriptions and contents depend on available light. |
+| AGB-FR-003 | PARTIAL | GoCommand.cs, Player.TryMove, PlayerTests.cs, CommandDispatchTests.cs | Movement and return direction preserved. Door blocking pending. |
+| AGB-FR-004 | PARTIAL | GoCommand.cs, PlayerTests.cs, DarknessStateTests.cs | Rejected movement preserves location and return direction. |
+| AGB-FR-005 | VERIFIED | Room.IsLit, Program.HasLight, ShowRoom, LampTests.cs | Dark-room contents are concealed unless illumination is available. |
+| AGB-FR-006 | VERIFIED | Program.cs, Player.ReturnDirection, GrueCommandTests.cs | Grue hazard, safe retreat and carried Lamp reactivation. |
+| AGB-FR-007 | VERIFIED | Lamp.cs, Lamp.Toggle, UseCommand.cs, LampTests.cs | Carried or dropped active Lamp illuminates its room. |
+| AGB-FR-008 | VERIFIED | Room.Items, PlaceItem, ItemTests.cs, LampTests.cs | Multiple collectible items and specialized Lamp objects. |
+| AGB-FR-009 | VERIFIED | TakeCommand.cs, Player.TryTake, TakeTests.cs, LampTests.cs | Collect original item references from the current room. |
+| AGB-FR-010 | VERIFIED | InventoryCommand.cs, Player.Inventory, ShowInventory, TakeTests.cs | Multiple carried items and inventory display. |
+| AGB-FR-011 | VERIFIED | DropCommand.cs, Player.TryDrop, LampTests.cs | Dropped items retain identity and state. |
+| AGB-FR-012 | PARTIAL | UseCommand.cs, Player.FindItem, LampTests.cs | USE implemented for carried Lamp. Other usable items pending. |
+| AGB-FR-013 | PARTIAL | UseCommand.cs, Lamp.Toggle | Lamp-specific use and unsupported-use feedback. Potions and weapons pending. |
 | AGB-FR-014 | PENDING | — | |
 | AGB-FR-015 | PENDING | — | |
 | AGB-FR-016 | PENDING | — | |
@@ -27,19 +27,19 @@
 | AGB-FR-021 | PENDING | — | |
 | AGB-FR-022 | PENDING | — | |
 | AGB-FR-023 | PENDING | — | |
-| AGB-FR-024 | PARTIAL | Program.cs, GrueCommandTests.cs | Grue defeat ends the command loop. Other defeat conditions pending. |
-| AGB-FR-025 | IMPLEMENTED—UNVERIFIED | Program.cs, QUIT, NormalizeInput, manual QUIT and EOF | Voluntary termination in lit and dark rooms. |
-| AGB-RULE-001 | PARTIAL | Initial placement, ItemTests.cs, TakeTests.cs | Cross-room setup duplicates are not prevented. |
-| AGB-RULE-002 | VERIFIED | Player.TryTake, Player.TryDrop, TakeTests.cs | Original item references are transferred. |
-| AGB-RULE-003 | PARTIAL | RoomTests.cs, PlayerTests.cs, TakeTests.cs, DarknessStateTests.cs | Persistent room and inventory collections and movement history. |
-| AGB-RULE-004 | PENDING | — | |
-| AGB-RULE-005 | PENDING | — | |
-| AGB-NFR-001 | VERIFIED | Program.cs, InputTests.cs, manual command scenarios | Case-insensitive text-based interface. |
-| AGB-NFR-002 | PARTIAL | Program.cs, Player.cs, TryTake, TryDrop | Success, rejection, darkness and defeat messages. |
-| AGB-NFR-003 | PARTIAL | InputTests.cs, TakeTests.cs, GrueCommandTests.cs | Syntax validation occurs before hazard evaluation. |
+| AGB-FR-024 | PARTIAL | Program.cs, GrueCommandTests.cs | Grue defeat ends the game. Other defeat conditions pending. |
+| AGB-FR-025 | VERIFIED | Program.cs, QUIT, NormalizeInput, GrueCommandTests.cs | Voluntary termination in lit and dark rooms. |
+| AGB-RULE-001 | PARTIAL | Room.PlaceItem, initial placement, ItemTests.cs, LampTests.cs | Item transfers preserve location membership. Cross-room setup duplicates are not prevented. |
+| AGB-RULE-002 | VERIFIED | Player.TryTake, Player.TryDrop, TakeTests.cs, LampTests.cs | Original item references and Lamp state are preserved. |
+| AGB-RULE-003 | PARTIAL | RoomTests.cs, PlayerTests.cs, TakeTests.cs, LampTests.cs | Room, inventory and Lamp state persist across commands. |
+| AGB-RULE-004 | PARTIAL | UseCommand.cs, Player.FindItem, LampTests.cs | Carried Lamp use is supported. Additional item-use behavior pending. |
+| AGB-RULE-005 | PARTIAL | UseCommand.cs, GrueCommandTests.cs | Unsupported or unavailable item use is handled when normal execution is reached. |
+| AGB-NFR-001 | VERIFIED | Program.cs, ICommand, InputTests.cs | Case-insensitive text-based interface. |
+| AGB-NFR-002 | PARTIAL | Program.cs, concrete command classes, Lamp.Toggle | Feedback for movement, transfers, USE, light loss and defeat. |
+| AGB-NFR-003 | PARTIAL | ICommand.HasValidArguments, UseCommand.cs, GrueCommandTests.cs | Invalid syntax is rejected before hazard evaluation. |
 | AGB-NFR-004 | PENDING | — | |
-| AGB-NFR-005 | PENDING | — | |
-| AGB-NFR-006 | IMPLEMENTED—UNVERIFIED | Program.DescribeGrueEncounter, manual GO, DROP and INVENTORY | Command-sensitive Grue encounter narration. |
+| AGB-NFR-005 | PARTIAL | C# application, xUnit project, dotnet build, dotnet test, dotnet run | Build and testing supported. Final repository delivery pending. |
+| AGB-NFR-006 | VERIFIED | ICommand.DescribeInterruptedAttempt, UseCommand.cs, GrueCommandTests.cs | Context-sensitive Grue narration including USE attempts. |
 
 ## Lesson 01 — Verification Results
 
@@ -57,4 +57,16 @@
 
 - Build: PASSED — 0 errors.
 - Automated tests: PASSED — 35/35.
+- Manual tests: PASSED.
+
+## Lesson 04 — Verification Results
+
+- Build: PASSED — 0 errors.
+- Automated tests: PASSED — 39/39.
+- Manual tests: PASSED.
+
+## Lesson 05 — Verification Results
+
+- Build: PASSED — 0 errors.
+- Automated tests: PASSED — 48/48.
 - Manual tests: PASSED.
