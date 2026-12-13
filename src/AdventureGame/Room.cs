@@ -30,7 +30,6 @@ public class Room
 
 	public Room(string name, string description) : this(name, description, true)
 	{
-
 	}
 
 	public Room(string name, string description, bool isLit)
@@ -268,5 +267,10 @@ public class Room
 		}
 
 		return null;
+	}
+
+	public bool RemoveGoblin(Goblin goblin)
+	{
+		return _goblins.Remove(goblin);
 	}
 }
