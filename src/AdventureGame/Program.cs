@@ -61,6 +61,16 @@ public class Program
 		innerHall.PlaceItem(chestKey);
 		innerHall.PlaceChest(chest);
 
+		Room sideChamber = new Room("Side Chamber", "A small illuminated chamber with wooden shelves.");
+
+		archive.Connect(WEST, sideChamber);
+
+		Door woodenDoor = new Door("Wooden Door");
+		archive.AttachDoor(WEST, woodenDoor);
+
+		Lamp spareLamp = new Lamp("Spare Lamp", "A spare oil lamp.");
+		sideChamber.PlaceItem(spareLamp);
+
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]
@@ -72,13 +82,14 @@ public class Program
 						new InventoryCommand(),
 						new UseCommand(),
 						new OpenCommand(),
-						new InteractCommand()
+						new InteractCommand(),
+						new MapCommand()
 		};
 
 		Console.WriteLine("Adventure Game — Treasure and Victory");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-				$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-				$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+				$"{DROP} <item name>, {USE} <object> [ON <target>], {OPEN} <object name>, " +
+				$"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
 
 		Program.ShowRoom(player);
 
@@ -90,8 +101,8 @@ public class Program
 			if (normalized.Length == 0)
 			{
 				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-						$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-						$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+						$"{DROP} <item name>, {USE} <object> [ON <target>], {OPEN} <object name>, " +
+						$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 
@@ -116,8 +127,8 @@ public class Program
 			if (selected is null)
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
-						$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-						$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+						$"{DROP} <item name>, {USE} <object> [ON <target>], {OPEN} <object name>, " +
+						$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 

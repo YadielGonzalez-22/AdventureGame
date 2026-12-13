@@ -1,3 +1,5 @@
+using System;
+
 namespace AdventureGame;
 
 public class DropCommand : ICommand
@@ -24,6 +26,6 @@ public class DropCommand : ICommand
 
 	public string DescribeInterruptedAttempt()
 	{
-		return "You drop one of your belongings. The sound it makes echoes and serves as a beacon for the thing that lurks in the darkness.";
+		return "You fumble with your belongings. Something lurking in the darkness hears you.";
 	}
 }
