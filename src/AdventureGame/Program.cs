@@ -19,8 +19,10 @@ public class Program
 
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
+		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 
 		gallery.Connect(EAST, storage);
+		workshop.Connect(EAST, innerHall);
 
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
@@ -42,6 +44,9 @@ public class Program
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceLever(lever);
 
+		Goblin goblin = new Goblin("Goblin", EAST);
+		workshop.PlaceGoblin(goblin);
+
 		Player player = new Player(entrance);
 
 		IReadOnlyList<ICommand> commands = new ICommand[]
@@ -56,7 +61,7 @@ public class Program
 						new InteractCommand()
 		};
 
-		Console.WriteLine("Adventure Game — Levers and Passages");
+		Console.WriteLine("Adventure Game — The Goblin Encounter");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 				$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
 				$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
@@ -108,6 +113,8 @@ public class Program
 				continue;
 			}
 
+			bool interrupted = false;
+
 			if (!HasLight(player))
 			{
 				bool safeRetreat = verb == GO && target == player.ReturnDirection;
@@ -117,11 +124,20 @@ public class Program
 				{
 					Console.WriteLine(selected.DescribeInterruptedAttempt());
 					Console.WriteLine("A Grue devours you. You have been defeated.");
-					break;
+					player.Defeat();
+					interrupted = true;
 				}
 			}
 
-			selected.Execute(player, target);
+			if (!interrupted)
+			{
+				selected.Execute(player, target);
+			}
+
+			if (player.IsDefeated)
+			{
+				break;
+			}
 		}
 	}
 
@@ -193,6 +209,11 @@ public class Program
 		{
 			string state = lever.IsActivated ? "activated" : "inactive";
 			Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+		}
+
+		foreach (Goblin goblin in room.Goblins)
+		{
+			Console.WriteLine($"  Creature: {goblin.Name}");
 		}
 	}
 
