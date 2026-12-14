@@ -156,9 +156,9 @@
 - Main branch contains the final Capstone implementation and MAP bonus.
 
 
-## Final Delivery
+## Final Delivery Verification
 
 - Public repository and fresh-clone verification: VERIFIED.
-- Gameplay demonstration video: PENDING.
-- Code walkthrough video: PENDING.
-- Reviewed closed captions and submission links: PENDING.
+- Gameplay Demonstration Video: COMPLETED.
+- Code Walkthrough Video: COMPLETED.
+- Closed Captions (CC): VERIFIED.
